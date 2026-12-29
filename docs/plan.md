@@ -63,6 +63,8 @@ Adjacency lists take O(N^3) space; a matrix would take O(N^4).
 - May take k+1: a given square must equal k+1; a blank square needs k+1 not given elsewhere.
 - Dead-square check: every unvisited square needs a possible predecessor, and all except
   square N*N need a possible successor.
+- Reachability check: every unvisited square must be reachable from the current square
+  through unvisited squares; otherwise backtrack.
 - Speed-up: keep in/out counters per square, updated on each move and restored on undo.
 
 Correctness
@@ -76,7 +78,7 @@ Correctness
 | Node | Current square, k, visited set, path |
 | Branch | One child per legal next square |
 | Bound | BFS moves to the next given number m, through unvisited squares; prune if more than m-k |
-| Extra pruning | Dead-square check |
+| Extra pruning | Dead-square and reachability checks |
 | Priority | Fewest legal next moves, then larger k |
 | Stop | First node with k = N*N |
 

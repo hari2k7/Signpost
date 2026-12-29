@@ -1,11 +1,11 @@
 # Split
 
-| Member | Backtracking | Branch and Bound | Also owns | UI part |
-| --- | --- | --- | --- | --- |
-| 1 | DFS recursion and undo | Node class, branching | Graph model | 3D board, play mode |
-| 2 | Legal moves, ordering | Priority function, queue | Solution checker | Bridges, rewind, alerts |
-| 3 | Dead-square pruning | BFS lower bound | Input parser, REST API | Race mode, queue view, BFS ripple |
-| 4 | Solution counting | Main loop, goal test, statistics | Generator, comparison tests | Story mode, controls, counters |
+| Member | Headline topic | Backtracking | Branch and Bound | Demo experiment | Also owns | UI part |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | Search engine | DFS recursion and undo | Main loop, node creation, goal test | DFS vs best-first: nodes, memory | Graph model | Board, play mode |
+| 2 | Choosing the next move | Legal moves, ordering | Priority function, queue | Ordering on vs off | Checker, tests | Bridges, rewind |
+| 3 | Cutting dead ends | Dead-square check, in/out counters | Counters carried in each node | Check on vs off | Parser, REST API | Race mode, queue view, alerts |
+| 4 | Looking ahead | Reachability check | BFS lower bound | Look-ahead on vs off | Puzzle generator | Story mode, controls, BFS ripple |
 
 Code review ring: 2 reviews 1, 3 reviews 2, 4 reviews 3, 1 reviews 4.
 
@@ -14,7 +14,8 @@ Code review ring: 2 reviews 1, 3 reviews 2, 4 reviews 3, 1 reviews 4.
 - The UI is one shared codebase built with AI help.
 - Put each piece in its own method or file, so commits show who did what.
 - Member 1 pushes empty classes with agreed method names first; others build on them.
-- Member 4 presents solution counting together with the generator that uses it.
+- Each solver has on/off switches for ordering, dead-square, reachability and BFS bound.
+- Member 1's recursion takes a solution limit, which the generator uses to check uniqueness.
 - 3 Jan: each member explains a piece they did not write.
 - 4 Jan: each member traces both algorithms by hand on the 4x4 puzzle.
 - Commit in small steps from your own account, with clear messages.
