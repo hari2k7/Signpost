@@ -3,13 +3,16 @@
 Shared instructions for every AI tool used on this project.
 
 Read before changing anything:
-- docs/plan.md - goal, stack and graph model
+- docs/plan.md - the final plan: stack, structure, algorithms, schedule
 - docs/split.md - who owns what
 - docs/formats.md - input format and solver steps
 
 Rules:
-- Core is Java (17 or later). UI is React with three.js. API is Spring Boot.
-- Change only the current member's part unless they ask otherwise.
+- Core is pure Java 17+ in src/main/java/com/signpost/core/. No UI code or dependencies there.
+- UI is 2D JavaFX 21. It only calls Solver.solve(...) and replays StepEvents. No solver logic in UI.
+- Build with Maven (mvnw). No React, Spring Boot, 3D or module-info.java.
+- Tests use JUnit 5.
+- Change only the current member's files (docs/split.md) unless they ask otherwise.
 - Keep core code simple enough to explain in a viva.
 - If a shared format or method name changes, update docs/formats.md in the same commit.
 

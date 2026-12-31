@@ -1,24 +1,22 @@
 # Split
 
-| Member | Headline topic | Backtracking | Branch and Bound | Demo experiment | Also owns | UI part |
-| --- | --- | --- | --- | --- | --- | --- |
-| 1 | Search engine | DFS recursion and undo | Main loop, node creation, goal test | DFS vs best-first: nodes, memory | Graph model | Board, play mode |
-| 2 | Choosing the next move | Legal moves, ordering | Priority function, queue | Ordering on vs off | Checker, tests | Bridges, rewind |
-| 3 | Cutting dead ends | Dead-square check, in/out counters | Counters carried in each node | Check on vs off | Parser, REST API | Race mode, queue view, alerts |
-| 4 | Looking ahead | Reachability check | BFS lower bound | Look-ahead on vs off | Puzzle generator | Story mode, controls, BFS ripple |
+Each member owns a clear set of core files with zero Git merge conflicts, while the 2D JavaFX `ui/` layer stays unassigned as common AI-assisted work.
 
-Code review ring: 2 reviews 1, 3 reviews 2, 4 reviews 3, 1 reviews 4.
+### Day-1 Kickoff Rule (Hour 1)
+
+- Jashwanth pushes `pom.xml`, the shared contracts (`Solver`, `Result`, `StepEvent`, `StepListener`), and stubs for `DeadSquareCheck` and `Verifier`.
+- Radhakrishnan pushes stubs and read-only getters for `Puzzle` and `MatchingBound` so all four members can branch off and compile in parallel right away.
+
+### Team Responsibilities
+
+| Member | Module Role | Exact Core Files Owned | Viva Lead Topic |
+|---|---|---|---|
+| **Member 1: Hrishabh** | Backtracking Engine & Results Table | `BacktrackingSolver.java` (DFS choose/undo, `useDeadSquareCheck` toggle calling `DeadSquareCheck`, metrics & `StepEvent` hooks), `Main.java` (3-way comparison runner & results table: nodes, ms, peak memory), `docs/backtracking.md` | Backtracking state undo, dead-square integration & 3-way empirical results |
+| **Member 2: Hariharasudhan** | Branch & Bound Search Engine | `BranchAndBoundSolver.java` (parent-linked Node tree, `PriorityQueue` with UB & length tie-breaks, `used[]` reconstruction, `bestLength`, `UB <= best` pruning, immediate exit at `length == n`, metrics & `StepEvent` hooks), `docs/branch_and_bound.md` | Best-first search order, parent-link memory optimization, pruning & termination |
+| **Member 3: Radhakrishnan** | Graph Engine & Kuhn's Matching Bound | `Puzzle.java` (Game ID parser, 1D directed ray graph `links[][]`, O(1) `canPlace`, read-only getters — no answer checker), `MatchingBound.java` (bipartite modeling + Kuhn's augmenting-path DFS for `UB = placed + maxLinks`), `docs/mapping.md` | Hamiltonian path reduction, graph representation & Kuhn's UB admissibility proof |
+| **Member 4: Jashwanth** | Dead-Square Check, Verifier, Contracts & Tests | `DeadSquareCheck.java` (predecessor/successor dead-square scan), `Verifier.java` (independent answer checker), `pom.xml`, `Solver.java`, `Result.java`, `StepEvent.java`, `StepListener.java`, `data/puzzles.txt` (29 puzzles + extra-given + unsolvable), `SolverTest.java` (JUnit 5), `docs/complexity.md` | Dead-square soundness proof, independent verification, edge cases & complexity bounds |
 
 ## Working rules
-- Every member writes core Java in both algorithms, plus one UI part.
-- The UI is one shared codebase built with AI help.
-- Put each piece in its own method or file, so commits show who did what.
-- Member 1 pushes empty classes with agreed method names first; others build on them.
-- Each solver has on/off switches for ordering, dead-square, reachability and BFS bound.
-- Member 1's recursion takes a solution limit, which the generator uses to check uniqueness.
-- 3 Jan: each member explains a piece they did not write.
-- 4 Jan: each member traces both algorithms by hand on the 4x4 puzzle.
-- Commit in small steps from your own account, with clear messages.
-- Add a README: what you built, how to run it, how it connects.
-- Check the course rule on AI-written code.
-- Ask faculty whether one team repo is enough or each member needs their own.
+- Cross-review ring: Hrishabh -> Hariharasudhan -> Radhakrishnan -> Jashwanth -> Hrishabh.
+- Everyone must be able to explain both algorithms, not only their own files.
+- Commit in small steps from your own account.

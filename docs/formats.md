@@ -1,30 +1,14 @@
-# Formats (proposed: agree as a team before coding)
+# Formats
 
-Input: N, then N rows of arrows (N NE E SE S SW W NW, - for the last square),
-then N rows of given numbers (0 = blank).
+## Input: Game ID
+    <size>[c]:<cells, row by row>
+Each cell is an optional given number followed by one arrow letter:
+a=N b=NE c=E d=SE e=S f=SW g=W h=NW. The arrow of the last number's square is ignored.
 
-Solver step (JSON): {"type": "place|backtrack|prune|expand", "cell": 0, "number": 1, "reason": ""}
+Examples (one solution each):
+    3x3:1cegedgbb9a
+    4x4:1ecceddhgcfhgcba16a
 
-## Example: 4x4 demo puzzle (one solution)
-    4
-    S  E  E  S
-    SE SE NW W
-    E  SW NW W
-    E  NE N  -
-    1  0  0  0
-    0  0  0  0
-    0  0  0  0
-    0  0  0  16
-
-Solution:
-
-    1  10 11 12
-    7  15 9  6
-    2  3  14 13
-    4  5  8  16
-
-## Step fields
-- type: place, backtrack, prune or expand
-- cell: 0 to N*N-1, row by row
-- number: the number placed, removed or rejected
-- reason: why a branch was pruned (empty otherwise)
+## Step events
+Types: PLACE, BACKTRACK, DEAD_SQUARE, PRUNE, SOLVED, UNSOLVABLE.
+Proposed fields (agree on day 1): type, square (0 to n-1), number, ub and best (B&B only).
