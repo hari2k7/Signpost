@@ -16,14 +16,20 @@ public class Charts {
     /** One line of the graph: values[i] belongs to labels[i]. */
     public record Series(String name, double[] values) { }
 
+    /**
+     * @param log true for a log scale, where each grid line is 10 times the one below it
+     */
     public static void write(Path file, String title, String xTitle, String yTitle,
-                             String[] labels, List<Series> series) throws IOException {
-        double max = 0;
+                             String[] labels, boolean log, List<Series> series) throws IOException {
+        double max = 0, min = Double.MAX_VALUE;
         for (Series s : series)
-            for (double v : s.values()) max = Math.max(max, v);
-        double low = 0;
-        double step = niceStep(max);
-        double high = Math.ceil(max / step) * step;
+            for (double v : s.values()) {
+                max = Math.max(max, v);
+                min = Math.min(min, v);
+            }
+        double low = log ? Math.floor(Math.log10(min)) : 0;
+        double step = log ? 1 : niceStep(max);
+        double high = log ? Math.max(low + 1, Math.ceil(Math.log10(max))) : Math.ceil(max / step) * step;
 
         StringBuilder svg = new StringBuilder(String.format(
                 "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 %d %d\" font-family=\"Arial, sans-serif\" font-size=\"13\" fill=\"#13242e\">%n"
@@ -33,12 +39,12 @@ public class Charts {
         for (double t = low; t <= high + step / 1000; t += step) {          // grid lines
             double y = y(t, low, high);
             svg.append(line(LEFT, y, W - RIGHT, y, "#d9e2e7", 1));
-            text(svg, LEFT - 10, y + 4, "end", 12, number(t));
+            text(svg, LEFT - 10, y + 4, "end", 12, number(log ? Math.pow(10, t) : t));
         }
         for (int i = 0; i < labels.length; i++) text(svg, x(i, labels.length), H - BOTTOM + 20, "middle", 12, labels[i]);
         text(svg, (LEFT + W - RIGHT) / 2.0, H - 14, "middle", 13, xTitle);
         svg.append(String.format(Locale.ROOT, "<g transform=\"translate(20 %d) rotate(-90)\">", (TOP + H - BOTTOM) / 2));
-        text(svg, 0, 0, "middle", 13, yTitle);
+        text(svg, 0, 0, "middle", 13, yTitle + (log ? " (log scale)" : ""));
         svg.append("</g>\n");
 
         int legend = LEFT;
@@ -47,7 +53,7 @@ public class Charts {
             StringBuilder points = new StringBuilder();
             StringBuilder dots = new StringBuilder();
             for (int i = 0; i < v.length; i++) {
-                double x = x(i, labels.length), y = y(v[i], low, high);
+                double x = x(i, labels.length), y = y(log ? Math.log10(v[i]) : v[i], low, high);
                 points.append(String.format(Locale.ROOT, "%.1f,%.1f ", x, y));
                 dots.append(String.format(Locale.ROOT, "<circle cx=\"%.1f\" cy=\"%.1f\" r=\"4\" fill=\"%s\"/>%n", x, y, COLOURS[s]));
             }
