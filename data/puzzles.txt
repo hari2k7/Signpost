@@ -1,0 +1,123 @@
+# name | Game ID     (Game IDs come from the website: columns x rows, then one letter for each arrow)
+
+# Small boards for explaining
+3x3 example | 3x3:1cegedgbb9a
+3x3 no solution | 3x3:1cegcdgah9g
+4x4 demo | 4x4:1ecceddhgcfhgcba16a
+4x4 extra numbers | 4x4:1eccedd9hgcfhgc5ba16a
+4x4 no solution 0 | 4x4:1cdefbfcgbaefbgg16a
+
+# Puzzles from the website, small enough for brute force
+3x2 website 1 | 3x2:1eegc6aa
+3x2 website 2 | 3x2:6acgb1cg
+3x2 website 3 | 3x2:e1cgcc6a
+3x2 website 4 | 3x2:6agfbg1a
+3x2 website 5 | 3x2:6af1eaag
+3x2 website 6 | 3x2:1c6afbcg
+3x2 website 7 | 3x2:eeg6ab1h
+3x2 website 8 | 3x2:e1dg6abg
+3x2 website 9 | 3x2:e6afbh1a
+3x2 website 10 | 3x2:e1cfch6a
+4x2 website 1 | 4x2:df8a1gcach
+4x2 website 2 | 4x2:c1gfecgb8a
+4x2 website 3 | 4x2:1ccd8acchg
+4x2 website 4 | 4x2:cc8a7g1chgg
+4x2 website 5 | 4x2:e8a1dgcabg
+4x2 website 6 | 4x2:c8aegcbb1g
+4x2 website 7 | 4x2:ddgg8aga1a
+4x2 website 8 | 4x2:ee8a1gbcch
+4x2 website 9 | 4x2:c1fdfcha8a
+4x2 website 10 | 4x2:8af1egchca
+3x3 website 1 | 3x3:e1gedfeba9a
+3x3 website 2 | 3x3:ddf9a1aaahg
+3x3 website 3 | 3x3:cega9agbg1a
+3x3 website 4 | 3x3:1cfee9ahcch
+3x3 website 5 | 3x3:cf9ae1hacca
+3x3 website 6 | 3x3:9afech1acag
+3x3 website 7 | 3x3:1cffecfca9a
+3x3 website 8 | 3x3:eg9ab1gacbg
+3x3 website 9 | 3x3:ee1g9ahfcha
+3x3 website 10 | 3x3:dcgb1f9aabg
+5x2 website 1 | 5x2:c1ffgea10acag
+5x2 website 2 | 5x2:1dcc10a8gcghgg
+5x2 website 3 | 5x2:6ccegg1c10acbg
+5x2 website 4 | 5x2:c1cfcg10acgcg
+5x2 website 5 | 5x2:cdc10ag1ch7agg
+5x2 website 6 | 5x2:ee10a1egcbhbg
+5x2 website 7 | 5x2:cff10a1gcchgh
+5x2 website 8 | 5x2:dc1g10ag7ccbg6g
+5x2 website 9 | 5x2:c1fgfgc4bc10ag
+5x2 website 10 | 5x2:cce10a1fagcgh
+4x3 website 1 | 4x3:eegf12add1abahg
+4x3 website 2 | 4x3:c1cefa12adgaabg
+4x3 website 3 | 4x3:cccfcf1d12aahhg
+4x3 website 4 | 4x3:dg1efc12ahachgg
+4x3 website 5 | 4x3:ccdfaa1gebcg12a
+4x3 website 6 | 4x3:cg12a1fbcggcgbg
+4x3 website 7 | 4x3:c1degce12agbhga
+4x3 website 8 | 4x3:cdg12ae1cfgchha
+4x3 website 9 | 4x3:cgeec1adh12ahgg
+4x3 website 10 | 4x3:ddfgaa1ga12agbg
+
+# Larger puzzles from the website
+4x4 website 1 | 4x4:1dce11ecfghchfhcag16a
+4x4 website 2 | 4x4:1cdefbfcgbadfbgg16a
+4x4 website 3 | 4x4:1d6dcfdfagcagacca16a
+4x4 website 4 | 4x4:1dfeecdafeb2ghbab16a
+4x4 website 5 | 4x4:1dedgedegdfcabca16a
+4x4 website 6 | 4x4:egegc14ehea16abgcaa1a
+4x4 website 7 | 4x4:deeedfbea3aa16a1a9bag
+4x4 website 8 | 4x4:16a1edeecaaadfgacah
+4x4 website 9 | 4x4:def1f16achhafegbaha
+4x4 website 10 | 4x4:defg8bcdgeca16abc1ga
+5x5 website 1 | 5x5:1eecdge6cgfgddcfacac14bfcahc25a
+5x5 website 2 | 5x5:1cdfefecbhg21ccgbecgh19facbhg25a
+5x5 website 3 | 5x5:1cceeebg4ff20g23eb22gggcafeacaah25a
+5x5 website 4 | 5x5:1cdedeebbfgcdhaechff18gbagc25a
+5x5 website 5 | 5x5:1effegecheecea8hgcf14b13gacacg25a
+5x5 website 6 | 5x5:ce15cege1a20dgfebdghahbhfc25ab22ha
+5x5 website 7 | 5x5:dc25adgeb1dbeacdgeccdg8gbchhg
+5x5 website 8 | 5x5:21cc22fffdafcee9haffcaea1ac25a6aah
+5x5 website 9 | 5x5:c25aececdagfadg18ehacfba1bhaah
+5x5 website 10 | 5x5:22cc25ag23gcefffadfcf5bbaagcb1hbh
+6x6 website 1 | 6x6:1decgffe26fcgegc25afce4h13edfa23ee14cbc15fgacca8bh36a
+6x6 website 2 | 6x6:1c18ce32effcbc20e25geccdeafcabahe14c15ehggeaacbh36a
+6x6 website 3 | 6x6:1edddefceffggbdcdch25c6bgeeg18bb21ggg33hc30aahc36a
+6x6 website 4 | 6x6:1ddcfged15c16cgegce3baf8acaccfeabaehha20bbg6g36a
+6x6 website 5 | 6x6:1ec20d25fffbcdffad29edg16afcdcbhgadadbac30aaca36a
+6x6 website 6 | 6x6:eceffedegdeae20d13bb36ag28aaaaafb11gaah22ea1cchba
+6x6 website 7 | 6x6:ceeccg36acfffgcdbcehad14ag1cec18f5hbgga30b34hgca
+6x6 website 8 | 6x6:dccff31f36a12eebcec5fha19f1fcea20gahaa3hg11h28abcbbgg
+6x6 website 9 | 6x6:effeegc26eac18e36aac16defgdaacggbaabaa7ch1a29gaa
+6x6 website 10 | 6x6:36aegfefdchc21e14ecadag1eegeaga16b11afhfgbcaaah
+7x7 website 1 | 7x7:1cdfc21e33eeccefe12egefaa35eg3gacee36g34hh8ea43hchh16ececgaaaca38aa20ag49a
+7x7 website 2 | 7x7:1c12ffe24fc31eecedfaeccaddbhbae40a39g44cgehdbeg43hcaf37agehc48chgha49a
+7x7 website 3 | 7x7:1eeceg17e15gccfddfgced7e4geeegc6aaea44adac25gega19aafgcabgcga10a49a
+7x7 website 4 | 7x7:1cdceeee47eefdfgh10ccc17ff12hhcaebhfgc18ahgcb34a31cgbeeh32acb8aa38ch49a
+7x7 website 5 | 7x7:ed33d11ge1gg37ddeed23cgcedghfadhghhefecce8b17aacc27c49ahgfcghcgah
+7x7 website 6 | 7x7:d3ce30egf1feedfchecb8e12gbfe20cdfh36a49a19gb10b5gc16fegaa24cgaaga33acbhcg
+7x7 website 7 | 7x7:c22ceefg20e49a3de36edagdbdd1fff40e13hgfgghcedg10bh47aaa45cbhb21hbc17caahh
+7x7 website 8 | 7x7:cg17efddgdd40ee49affchb24b1dged44acg13fa36fag28fgf47faacgaaah4cccaaa15a
+7x7 website 9 | 7x7:ccedfgf43dec21eega28c1acfa19a47fadafdfgaadcaag23baafahgc15b49aahhg
+7x7 website 10 | 7x7:edegcgf11db49afgbecec44c45aahdg37cgeh24fca4c22b41eeacgdc21hh1eaaa17ahgg
+
+# Website puzzles with one arrow changed at random, so that no chain covers the board
+4x4 no solution 1 | 4x4:1dce11ecfghchfbcag16a
+4x4 no solution 2 | 4x4:1ceefbfcgbadfbgg16a
+4x4 no solution 3 | 4x4:1d6dcfdfahcagacca16a
+4x4 no solution 4 | 4x4:1dfeecdageb2ghbab16a
+4x4 no solution 5 | 4x4:1dedgededdfcabca16a
+4x4 no solution 6 | 4x4:egegc14ehea16abggaa1a
+4x4 no solution 7 | 4x4:deeddfbea3aa16a1a9bag
+4x4 no solution 8 | 4x4:16a1edeecaaadfgacfh
+4x4 no solution 9 | 4x4:def1f16achhafegbaca
+4x4 no solution 10 | 4x4:defc8bcdgeca16abc1ga
+5x5 no solution 1 | 5x5:1eecdge6cgfgdacfacac14bfcahc25a
+5x5 no solution 2 | 5x5:1cdfefccbhg21ccgbecgh19facbhg25a
+5x5 no solution 3 | 5x5:1cceeebg4ff20g23eb22gggfafeacaah25a
+5x5 no solution 4 | 5x5:1cdedeebbfgcdhafchff18gbagc25a
+5x5 no solution 5 | 5x5:1effegecbeecea8hgcf14b13gacacg25a
+5x5 no solution 6 | 5x5:ce15cege1a20fgfebdghahbhfc25ab22ha
+5x5 no solution 7 | 5x5:dc25adgeb1dbeacdgeccdg8gbahhg
+5x5 no solution 9 | 5x5:c25aececdagdadg18ehacfba1bhaah
+5x5 no solution 10 | 5x5:22cc25ag23gcefffadfcf5bbaageb1hbh
