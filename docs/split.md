@@ -1,22 +1,34 @@
-# Split
+# Split and schedule
 
-Each member owns a clear set of core files with zero Git merge conflicts, while the 2D JavaFX `ui/` layer stays unassigned as common AI-assisted work.
+| Member | Algorithm | Files | Docs page | Points |
+|---|---|---|---|---|
+| Radhakrishnan | Kuhn's matching bound | MatchingBound, Puzzle, puzzles.txt, BoardPane, RacePane | puzzle.md, upper_bound.md | 1, 2, 3, 9 |
+| Jashwanth | Brute force | BruteForceSolver, Verifier, Experiment, SolverTest | brute_force.md, comparison.md | 7, 13 |
+| Hrishabh | Backtracking | BacktrackingSolver, DeadSquareCheck, Solver, Result, StepEvent, StepListener, TreePane, Main | backtracking.md | 4, 5, 6 |
+| Hariharasudhan | Branch and Bound | BranchAndBoundSolver, Charts, SignpostApp, Launcher, pom.xml, .gitignore, mvnw | branch_and_bound.md | 8, 10, 11, 12 |
 
-### Day-1 Kickoff Rule (Hour 1)
+Everyone must understand both Backtracking and Branch and Bound. Hariharasudhan also
+learns the bound, since his algorithm uses it.
 
-- Jashwanth pushes `pom.xml`, the shared contracts (`Solver`, `Result`, `StepEvent`, `StepListener`), and stubs for `DeadSquareCheck` and `Verifier`.
-- Radhakrishnan pushes stubs and read-only getters for `Puzzle` and `MatchingBound` so all four members can branch off and compile in parallel right away.
-
-### Team Responsibilities
-
-| Member | Module Role | Exact Core Files Owned | Viva Lead Topic |
+## Order (steps with the same number run together; others wait for the previous merge)
+| Day | Step | Member | Branch |
 |---|---|---|---|
-| **Member 1: Hrishabh** | Backtracking Engine & Results Table | `BacktrackingSolver.java` (DFS choose/undo, `useDeadSquareCheck` toggle calling `DeadSquareCheck`, metrics & `StepEvent` hooks), `Main.java` (3-way comparison runner & results table: nodes, ms, peak memory), `docs/backtracking.md` | Backtracking state undo, dead-square integration & 3-way empirical results |
-| **Member 2: Hariharasudhan** | Branch & Bound Search Engine | `BranchAndBoundSolver.java` (parent-linked Node tree, `PriorityQueue` with UB & length tie-breaks, `used[]` reconstruction, `bestLength`, `UB <= best` pruning, immediate exit at `length == n`, metrics & `StepEvent` hooks), `docs/branch_and_bound.md` | Best-first search order, parent-link memory optimization, pruning & termination |
-| **Member 3: Radhakrishnan** | Graph Engine & Kuhn's Matching Bound | `Puzzle.java` (Game ID parser, 1D directed ray graph `links[][]`, O(1) `canPlace`, read-only getters — no answer checker), `MatchingBound.java` (bipartite modeling + Kuhn's augmenting-path DFS for `UB = placed + maxLinks`), `docs/mapping.md` | Hamiltonian path reduction, graph representation & Kuhn's UB admissibility proof |
-| **Member 4: Jaswanth** | Dead-Square Check, Verifier, Contracts & Tests | `DeadSquareCheck.java` (predecessor/successor dead-square scan), `Verifier.java` (independent answer checker), `pom.xml`, `Solver.java`, `Result.java`, `StepEvent.java`, `StepListener.java`, `data/puzzles.txt` (29 puzzles + extra-given + unsolvable), `SolverTest.java` (JUnit 5), `docs/complexity.md` | Dead-square soundness proof, independent verification, edge cases & complexity bounds |
+| Fri 1 | 1 | Hariharasudhan | main (project setup) |
+| Fri 1 | 2 | Radhakrishnan | feat/puzzle-graph |
+| Fri 1 | 3 | Hariharasudhan | feat/charts |
+| Fri 1 | 3 | Hrishabh | feat/contracts |
+| Fri 1 | 4 | Jashwanth | feat/brute-force |
+| Sat 2 | 5 | Radhakrishnan | feat/upper-bound |
+| Sat 2 | 5 | Hrishabh | feat/backtracking |
+| Sat 2 | 6 | Hariharasudhan | feat/branch-and-bound |
+| Sat 2 | 7 | Hrishabh | feat/state-space-tree |
+| Sat 2 | 7 | Jashwanth | feat/experiment |
+| Sat 2 | 8 | Hrishabh | feat/console |
+| Sun 3 | 9 | Jashwanth | test/solvers |
+| Sun 3 | 9 | Radhakrishnan | feat/board-view |
+| Sun 3 | 10 | Hariharasudhan | feat/window |
+| Sun 3 | 11 | Jashwanth | feat/results |
+| Sun 3 | 12 | Each member | own docs page |
 
-## Working rules
-- Cross-review ring: Hrishabh -> Hariharasudhan -> Radhakrishnan -> Jashwanth -> Hrishabh.
-- Everyone must be able to explain both algorithms, not only their own files.
-- Commit in small steps from your own account.
+No code review is required: each member merges their own pull request.
+Sunday evening: each member explains their part to the others and does one timed practice.
