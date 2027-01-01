@@ -21,11 +21,11 @@ learns the bound, since his algorithm uses it.
 | Sat 2 | 5 | Radhakrishnan | feat/upper-bound |
 | Sat 2 | 5 | Hrishabh | feat/backtracking |
 | Sat 2 | 6 | Hariharasudhan | feat/branch-and-bound |
-| Sat 2 | 7 | Hrishabh | feat/state-space-tree |
 | Sat 2 | 7 | Jashwanth | feat/experiment |
 | Sat 2 | 8 | Hrishabh | feat/console |
 | Sun 3 | 9 | Jashwanth | test/solvers |
 | Sun 3 | 9 | Radhakrishnan | feat/board-view |
+| Sun 3 | 9 | Hrishabh | feat/tree-view |
 | Sun 3 | 10 | Hariharasudhan | feat/window |
 | Sun 3 | 11 | Jashwanth | feat/results |
 | Sun 3 | 12 | Each member | own docs page |
