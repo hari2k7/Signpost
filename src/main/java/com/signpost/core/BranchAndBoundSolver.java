@@ -29,9 +29,16 @@ public class BranchAndBoundSolver implements Solver {
         }
     }
 
+    private Result result;
+    private StepListener listener;
+    private boolean record;
+    private Node best;
+
     @Override
     public Result solve(Puzzle p, StepListener listener, boolean recordEvents) {
-        Result result = new Result();
+        this.listener = listener;
+        this.record = recordEvents;
+        result = new Result();
         long start = System.nanoTime();
         int n = p.size();
 
@@ -44,15 +51,22 @@ public class BranchAndBoundSolver implements Solver {
         used[root.square] = true;
         root.ub = MatchingBound.computeUpperBound(p, used, root.square, 1);
         live.add(root);
-        Node best = root;
+        best = root;
         result.nodes = 1;
+        result.peak = 1;
+        report(StepEvent.Type.PLACE, root, root.square, live.size());
 
         while (!live.isEmpty() && best.length < n) {
+            if (System.nanoTime() - start > TIME_LIMIT_MS * 1_000_000) {
+                result.timedOut = true;
+                break;
+            }
             Node curr = live.poll();
             if (curr.ub <= best.length) {               // nothing left can beat the best
                 live.add(curr);
                 break;
             }
+            report(StepEvent.Type.EXPAND, curr, curr.square, live.size());
 
             Arrays.fill(used, false);
             for (Node x = curr; x != null; x = x.parent) used[x.square] = true;
@@ -64,6 +78,7 @@ public class BranchAndBoundSolver implements Solver {
                 if (child.length > best.length) best = child;
                 if (child.length == n) {                                    // solved
                     child.ub = n;
+                    report(StepEvent.Type.PLACE, child, v, live.size());
                     break;
                 }
 
@@ -73,18 +88,31 @@ public class BranchAndBoundSolver implements Solver {
 
                 if (child.ub > best.length) {
                     live.add(child);
+                    result.peak = Math.max(result.peak, live.size());
+                    report(StepEvent.Type.PLACE, child, v, live.size());
                 } else {                                                    // prune
                     result.pruned++;
+                    report(StepEvent.Type.PRUNE, child, v, live.size());
                 }
             }
         }
 
         result.solved = best.length == n;
         result.path = best.chain();
-        if (!live.isEmpty()) {                      // the rest is pruned without being opened
-            result.pruned += live.size();
+        if (!result.timedOut) {
+            if (!live.isEmpty()) {                      // the rest is pruned without being opened
+                result.pruned += live.size();
+                report(StepEvent.Type.PRUNE, best, -1, 0);
+            }
+            report(result.solved ? StepEvent.Type.SOLVED : StepEvent.Type.UNSOLVABLE, best, -1, 0);
         }
         result.millis = (System.nanoTime() - start) / 1e6;
         return result;
+    }
+
+    private void report(StepEvent.Type type, Node node, int square, int waiting) {
+        if (listener == null && !record) return;        // no cost while timing
+        result.report(new StepEvent(type, node.chain(), square, node.ub, best.length,
+                result.nodes, result.pruned, waiting), listener, record);
     }
 }
